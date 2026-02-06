@@ -1,28 +1,403 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>UpScale Labs</title>
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="UpScale Labs, a small studio focused on crafting thoughtful, practical apps with clean design and real-world value." />
+  <meta name="theme-color" content="#0b1220" />
+
+  <style>
+    :root{
+      --bg:#070A12;
+      --card:rgba(255,255,255,.06);
+      --card2:rgba(255,255,255,.04);
+      --border:rgba(255,255,255,.12);
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(255,255,255,.72);
+      --muted2:rgba(255,255,255,.58);
+      --accent1:#7C3AED;
+      --accent2:#06B6D4;
+      --accent3:#22C55E;
+      --shadow: 0 24px 80px rgba(0,0,0,.45);
+    }
+
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, "Apple Color Emoji","Segoe UI Emoji";
+      background:
+        radial-gradient(1200px 800px at 10% 10%, rgba(124,58,237,.22), transparent 60%),
+        radial-gradient(900px 700px at 90% 20%, rgba(6,182,212,.18), transparent 55%),
+        radial-gradient(900px 700px at 60% 95%, rgba(34,197,94,.14), transparent 55%),
+        linear-gradient(180deg, #060811 0%, #070A12 45%, #070A12 100%);
+      overflow-x:hidden;
+    }
+
+    a{color:inherit; text-decoration:none}
+    .wrap{
+      max-width:1100px;
+      margin:0 auto;
+      padding:28px 18px 50px;
+    }
+
+    /* Header */
+    header{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:14px;
+      padding:10px 6px 26px;
+    }
+    .brand{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      min-width:240px;
+    }
+    .logo{
+      width:40px;
+      height:40px;
+      border-radius:14px;
+      background:
+        radial-gradient(18px 18px at 30% 30%, rgba(255,255,255,.55), transparent 55%),
+        linear-gradient(135deg, rgba(124,58,237,.95) 0%, rgba(6,182,212,.85) 55%, rgba(34,197,94,.70) 100%);
+      box-shadow: 0 18px 40px rgba(124,58,237,.25), 0 18px 40px rgba(6,182,212,.15);
+      border:1px solid rgba(255,255,255,.14);
+    }
+    .brand h1{
+      font-size:16px;
+      margin:0;
+      letter-spacing:.35px;
+    }
+    .brand p{
+      margin:2px 0 0;
+      color:var(--muted2);
+      font-size:12.5px;
+    }
+
+    .pillbar{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      justify-content:flex-end;
+    }
+    .pill{
+      padding:10px 12px;
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-size:12.5px;
+      backdrop-filter: blur(10px);
+    }
+
+    /* Hero */
+    .hero{
+      display:grid;
+      grid-template-columns: 1.1fr .9fr;
+      gap:18px;
+      align-items:stretch;
+      margin:10px 0 18px;
+    }
+    @media (max-width: 880px){
+      .hero{grid-template-columns:1fr}
+      .pillbar{justify-content:flex-start}
+    }
+
+    .heroCard{
+      position:relative;
+      border-radius:24px;
+      padding:26px 22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.06), rgba(255,255,255,.03));
+      border:1px solid rgba(255,255,255,.12);
+      box-shadow: var(--shadow);
+      overflow:hidden;
+    }
+    .heroCard::before{
+      content:"";
+      position:absolute;
+      inset:-2px;
+      background:
+        radial-gradient(700px 300px at 20% 10%, rgba(124,58,237,.22), transparent 60%),
+        radial-gradient(600px 320px at 85% 25%, rgba(6,182,212,.16), transparent 60%),
+        radial-gradient(700px 320px at 60% 110%, rgba(34,197,94,.12), transparent 60%);
+      pointer-events:none;
+      filter:saturate(1.1);
+    }
+    .heroInner{position:relative; z-index:1;}
+
+    .kicker{
+      display:inline-flex;
+      gap:8px;
+      align-items:center;
+      padding:8px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      color:var(--muted);
+      font-size:12.5px;
+      margin-bottom:14px;
+    }
+    .dot{
+      width:7px;height:7px;border-radius:99px;
+      background: linear-gradient(135deg, var(--accent1), var(--accent2));
+      box-shadow: 0 0 0 4px rgba(124,58,237,.12);
+    }
+    h2{
+      margin:0 0 10px;
+      font-size:38px;
+      line-height:1.08;
+      letter-spacing:-.6px;
+    }
+    @media (max-width: 480px){
+      h2{font-size:32px}
+    }
+    .lead{
+      margin:0 0 16px;
+      color:var(--muted);
+      font-size:15.5px;
+      line-height:1.6;
+      max-width:60ch;
+    }
+
+    .chips{
+      display:flex;
+      flex-wrap:wrap;
+      gap:10px;
+      margin-top:12px;
+    }
+    .chip{
+      padding:10px 12px;
+      border-radius:14px;
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.10);
+      color:rgba(255,255,255,.80);
+      font-size:12.5px;
+      display:flex;
+      gap:8px;
+      align-items:center;
+      backdrop-filter: blur(10px);
+    }
+    .chip b{font-weight:600}
+    .chip .mini{
+      width:10px;height:10px;border-radius:999px;
+      background: rgba(255,255,255,.18);
+      border:1px solid rgba(255,255,255,.18);
+    }
+
+    /* Side card */
+    .sideCard{
+      border-radius:24px;
+      padding:22px;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.10);
+      box-shadow: var(--shadow);
+      display:flex;
+      flex-direction:column;
+      justify-content:space-between;
+      gap:18px;
+    }
+    .sideTitle{
+      margin:0 0 8px;
+      font-size:14px;
+      color:rgba(255,255,255,.85);
+      letter-spacing:.25px;
+    }
+    .sideText{
+      margin:0;
+      color:var(--muted);
+      font-size:14px;
+      line-height:1.65;
+    }
+    .metricGrid{
+      display:grid;
+      grid-template-columns: 1fr 1fr;
+      gap:10px;
+      margin-top:10px;
+    }
+    .metric{
+      border-radius:18px;
+      padding:14px 12px;
+      background:rgba(255,255,255,.035);
+      border:1px solid rgba(255,255,255,.09);
+    }
+    .metric .label{
+      font-size:12px;
+      color:var(--muted2);
+      margin-bottom:6px;
+    }
+    .metric .value{
+      font-size:13px;
+      color:rgba(255,255,255,.88);
+    }
+
+    /* Sections */
+    .grid{
+      display:grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap:14px;
+      margin-top:14px;
+    }
+    @media (max-width: 920px){
+      .grid{grid-template-columns: 1fr}
+    }
+    .card{
+      border-radius:22px;
+      padding:18px 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.02));
+      border:1px solid rgba(255,255,255,.10);
+    }
+    .card h3{
+      margin:0 0 8px;
+      font-size:14px;
+      letter-spacing:.2px;
+      color:rgba(255,255,255,.88);
+      display:flex;
+      align-items:center;
+      gap:10px;
+    }
+    .icon{
+      width:28px;height:28px;border-radius:10px;
+      background:rgba(255,255,255,.06);
+      border:1px solid rgba(255,255,255,.10);
+      display:grid;place-items:center;
+      font-size:14px;
+    }
+    .card p{
+      margin:0;
+      color:var(--muted);
+      font-size:13.5px;
+      line-height:1.65;
+    }
+
+    /* Footer */
+    footer{
+      margin-top:18px;
+      padding:18px 8px 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      flex-wrap:wrap;
+      color:var(--muted2);
+      font-size:12.5px;
+    }
+    .fine{
+      display:flex;
+      gap:10px;
+      flex-wrap:wrap;
+      align-items:center;
+    }
+    .badge{
+      padding:8px 10px;
+      border-radius:999px;
+      background:rgba(255,255,255,.03);
+      border:1px solid rgba(255,255,255,.08);
+    }
+  </style>
 </head>
+
 <body>
-  <h1>UpScale Labs</h1>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo" aria-hidden="true"></div>
+        <div>
+          <h1>UpScale Labs</h1>
+          <p>Small studio, practical apps, clean design.</p>
+        </div>
+      </div>
 
-  <p>UpScale Labs builds simple, privacy-focused mobile applications.</p>
+      <div class="pillbar" aria-label="Highlights">
+        <div class="pill">Crafted for everyday life</div>
+        <div class="pill">Simple by design</div>
+        <div class="pill">Built with care</div>
+      </div>
+    </header>
 
-  <h2>Apps</h2>
-  <ul>
-    <li>MyNotice</li>
-    <li>Upscale Wallet</li>
-  </ul>
+    <section class="hero" aria-label="Intro">
+      <div class="heroCard">
+        <div class="heroInner">
+          <div class="kicker"><span class="dot" aria-hidden="true"></span> Mobile apps studio</div>
+          <h2>We build apps that feel calm, clear, and genuinely useful.</h2>
+          <p class="lead">
+            UpScale Labs focuses on creating simple tools that remove friction from daily routines. We care about
+            thoughtful details, smooth experiences, and products that age well.
+          </p>
 
-  <h2>Support</h2>
-  <p>
-    For support or questions, please contact:
-    <br>
-    <a href="mailto:support@upscalelabs.app">support@upscalelabs.app</a>
-  </p>
+          <div class="chips" aria-label="Principles">
+            <div class="chip"><span class="mini" aria-hidden="true"></span><b>Clarity</b> over clutter</div>
+            <div class="chip"><span class="mini" aria-hidden="true"></span><b>Quality</b> over quantity</div>
+            <div class="chip"><span class="mini" aria-hidden="true"></span><b>Value</b> over noise</div>
+          </div>
+        </div>
+      </div>
 
-  <p>© 2026 UpScale Labs. All rights reserved.</p>
+      <aside class="sideCard" aria-label="Studio note">
+        <div>
+          <p class="sideTitle">What we aim for</p>
+          <p class="sideText">
+            Practical apps that support real life, whether it’s organizing, tracking, planning, or simplifying
+            a small daily task. No hype, just helpful.
+          </p>
+
+          <div class="metricGrid" aria-label="Focus areas">
+            <div class="metric">
+              <div class="label">Focus</div>
+              <div class="value">Everyday productivity</div>
+            </div>
+            <div class="metric">
+              <div class="label">Approach</div>
+              <div class="value">Minimal, deliberate</div>
+            </div>
+            <div class="metric">
+              <div class="label">Design</div>
+              <div class="value">Clean and modern</div>
+            </div>
+            <div class="metric">
+              <div class="label">Intent</div>
+              <div class="value">Useful, not loud</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="badge">Portfolio expands over time.</div>
+      </aside>
+    </section>
+
+    <section class="grid" aria-label="What we do">
+      <div class="card">
+        <h3><span class="icon" aria-hidden="true">✨</span>Simple products</h3>
+        <p>
+          We design apps with a clear purpose. The goal is to reduce steps, reduce stress, and make daily tasks smoother.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon" aria-hidden="true">🧩</span>Thoughtful experiences</h3>
+        <p>
+          Good UX is invisible. We focus on small details that add up, navigation, readability, and consistent behavior.
+        </p>
+      </div>
+
+      <div class="card">
+        <h3><span class="icon" aria-hidden="true">🔒</span>Respectful by default</h3>
+        <p>
+          We aim for products that are comfortable to use, with sensible defaults and a focus on user trust.
+        </p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="fine">
+        <span class="badge">UpScale Labs</span>
+        <span class="badge">Marketing & Support</span>
+      </div>
+      <div>© 2026 UpScale Labs. All rights reserved.</div>
+    </footer>
+  </div>
 </body>
 </html>
